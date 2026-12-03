@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mossvale — a colony sim</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🏔️ Mossvale</div>
+    <div id="stock" class="stock"></div>
+    <div id="clock" class="clock"></div>
+    <div id="speed" class="speed"></div>
+    <div class="controls">
+      <button id="btn-pause">⏸ Pause</button>
+      <button id="btn-1x" class="on">1×</button>
+      <button id="btn-2x">2×</button>
+      <button id="btn-3x">3×</button>
+      <button id="menu-toggle">Build ✕</button>
+      <button id="btn-help">?</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="1280" height="800"></canvas>
+
+    <aside id="build-menu" class="panel">
+      <h2>🔨 Build</h2>
+      <div id="build-list"></div>
+    </aside>
+
+    <aside id="side" class="panel">
+      <div id="info"></div>
+      <div id="log"></div>
+    </aside>
+
+    <div id="banner" class="hidden"></div>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

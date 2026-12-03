@@ -1,0 +1,107 @@
+/* Mossvale — the look of the colony: dark wood panels over a bright map. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #1d2b1a;
+  color: #f2ead8;
+}
+
+#app { position: relative; width: 100vw; height: 100vh; }
+
+#topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 50px;
+  display: flex; align-items: center; gap: 10px; padding: 0 10px;
+  background: #2a2016; border-bottom: 2px solid #4a3823; z-index: 20;
+}
+
+.brand { font-size: 18px; font-weight: 800; color: #ffd23e; white-space: nowrap; }
+
+.stock { display: flex; gap: 9px; flex: 1 1 auto; min-width: 0; overflow: hidden; font-size: 13px; }
+.stock .res { white-space: nowrap; }
+.stock .res b { color: #ffd23e; }
+.stock .res.full b { color: #7ed957; }
+
+.clock { font-size: 13px; white-space: nowrap; }
+.clock b { color: #ffd23e; }
+
+.season-bar { margin-left: 6px; }
+.season-seg {
+  display: inline-block; padding: 1px 4px; margin-left: 2px; border-radius: 3px;
+  background: #3a2f22; color: #b8ab90; font-size: 10px;
+}
+.season-seg.now { background: #ffd23e; color: #2a2016; font-weight: 700; }
+
+.speed { font-size: 13px; font-weight: 700; color: #7ed957; white-space: nowrap; }
+
+.controls { display: flex; gap: 5px; }
+.controls button, #banner button {
+  background: #4a3823; color: #f2ead8; border: 1px solid #6b5636;
+  border-radius: 6px; padding: 5px 7px; font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+.controls button:hover, #banner button:hover { background: #5d4a2e; }
+.controls button.on { background: #ffd23e; color: #2a2016; font-weight: 700; }
+
+#stage { position: absolute; inset: 50px 0 0 0; display: flex; align-items: center; justify-content: center; background: #16240f; }
+
+#game { max-width: 100%; max-height: 100%; box-shadow: 0 0 0 2px #4a3823; }
+
+.panel {
+  position: absolute; background: rgba(38, 28, 16, 0.94);
+  border: 1px solid #6b5636; border-radius: 10px; padding: 10px 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5); z-index: 10;
+}
+
+#build-menu { top: 12px; right: 12px; width: 302px; max-height: calc(100% - 24px); overflow-y: auto; }
+#build-menu.closed { display: none; }
+#build-menu h2 { font-size: 16px; margin-bottom: 8px; color: #ffd23e; }
+
+.build-item {
+  border: 1px solid #5d4a2e; border-radius: 8px; padding: 6px 8px;
+  margin-bottom: 5px; cursor: pointer; background: #33261a;
+}
+.build-item:hover { border-color: #ffd23e; }
+.build-item.active { border-color: #ffd23e; background: #4a3823; outline: 2px solid #ffd23e; }
+.build-item.poor { opacity: 0.55; }
+.build-name { font-weight: 700; font-size: 13px; }
+.build-name .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; }
+.build-cost { font-size: 12px; color: #ffd23e; margin: 1px 0; }
+.build-desc { font-size: 11px; color: #d8cbb2; line-height: 1.3; }
+.build-hint { font-size: 11px; color: #b8ab90; line-height: 1.4; margin-top: 4px; }
+
+#side { left: 12px; bottom: 12px; width: 292px; max-height: calc(100% - 24px); overflow-y: auto; }
+#info h3 { font-size: 16px; color: #ffd23e; margin-bottom: 4px; }
+#info p { font-size: 13px; line-height: 1.45; color: #e8dfc8; margin-bottom: 6px; }
+#info .state { color: #7ed957; font-weight: 600; }
+#info .tip { font-size: 12px; color: #b8ab90; }
+
+.need { display: flex; align-items: center; gap: 6px; font-size: 12px; margin: 3px 0; }
+.need span { width: 52px; }
+.need .bar { flex: 1; height: 8px; background: #1d2b1a; border-radius: 4px; overflow: hidden; }
+.need .fill { height: 100%; }
+.need .fill.good { background: #7ed957; }
+.need .fill.mid { background: #ffb020; }
+.need .fill.bad { background: #e5484d; }
+.need b { width: 26px; text-align: right; }
+
+#log { margin-top: 10px; border-top: 1px solid #5d4a2e; padding-top: 8px; }
+.log-line { font-size: 12px; line-height: 1.4; color: #d8cbb2; margin-bottom: 4px; }
+.log-line span { color: #ffd23e; font-weight: 700; }
+.log-line.warn { color: #ff9a9a; }
+.log-line.event { color: #9fd8ff; }
+.log-line.season { color: #ffd23e; }
+.log-line.build { color: #b8f29a; }
+.log-line.harvest { color: #c9d94a; }
+
+#banner {
+  position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%);
+  width: 460px; max-width: 90%; background: #2a2016; border: 2px solid #ffd23e;
+  border-radius: 12px; padding: 20px 22px; z-index: 30; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.7);
+}
+#banner.hidden { display: none; }
+#banner h2 { color: #ffd23e; margin-bottom: 10px; }
+#banner p { font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
+#banner button { margin-top: 8px; }
